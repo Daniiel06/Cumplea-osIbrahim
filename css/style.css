@@ -1,0 +1,1493 @@
+/* =========================================
+   1. VARIABLES Y RESET
+   ========================================= */
+:root {
+    --azul-piscina: #00b4d8;
+    --azul-oscuro: #03045e;
+    --azul-claro: #90e0ef;
+    --naranja-sol: #ff9e00;
+    --amarillo-pelota: #ffea00;
+    --blanco: #ffffff;
+    --sombra: rgba(0, 0, 0, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+    scroll-behavior: smooth;
+    color: var(--azul-oscuro);
+}
+
+/* =========================================
+   2. PÁGINA DE INICIO (INDEX)
+   ========================================= */
+/* --- ESTILO INSPIRADO EN LA IMAGEN --- */
+
+.inicio {
+    background-image: url('../assets/fondo-piscina.jpg'); /* Usa una foto de agua azul cristalina */
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Filtro azul suave para que se parezca a la foto */
+.inicio::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 150, 255, 0.2); 
+    z-index: 1;
+}
+
+.hero-pool {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 60px;
+    text-align: center;
+}
+
+.gotitas {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.subtitulo-top {
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    background: rgba(0, 119, 182, 0.4); /* Un azul suave de fondo para resaltar */
+    padding: 10px 25px;
+    border-radius: 50px;
+    letter-spacing: 5px; /* Más espacio entre letras para un look premium */
+    font-weight: 800;    /* Lo más grueso posible */
+    font-size: 1.5rem;   /* Aumentamos el tamaño (estaba en 0.9) */
+    text-transform: uppercase;
+    display: inline-block;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Opcional: Si quieres que el nombre "IBRAHIM" resalte aún más */
+.nombre-resaltado {
+    color: var(--amarillo-pelota); /* O un color que resalte como el amarillo */
+    font-size: 1.8rem;
+}
+
+.titulo-manuscrito {
+    font-family: 'Caveat', cursive;
+    color: white;
+    font-size: 5.5rem; /* Bien grande como en la foto */
+    line-height: 0.8;
+    margin-top: 20px;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.1);
+}
+
+/* --- NUEVO DISEÑO DE OLAS DINÁMICAS --- */
+
+.contenedor-olas {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 250px; /* Altura total de las olas */
+    min-height: 100px;
+    max-height: 250px;
+    z-index: 20;
+}
+
+.waves {
+    position: relative;
+    width: 100%;
+    height: 100px; /* Altura de la curva */
+    margin-bottom: -7px; /* Corrige espacio en blanco */
+}
+
+.contenido-olas-relleno {
+    background-color: #00b4d8; /* Color final de la base */
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Animación de las olas */
+.parallax > use {
+    animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+}
+.parallax > use:nth-child(1) {
+    animation-delay: -2s;
+    animation-duration: 7s;
+}
+.parallax > use:nth-child(2) {
+    animation-delay: -3s;
+    animation-duration: 10s;
+}
+.parallax > use:nth-child(3) {
+    animation-delay: -4s;
+    animation-duration: 13s;
+}
+.parallax > use:nth-child(4) {
+    animation-delay: -5s;
+    animation-duration: 20s;
+}
+
+@keyframes move-forever {
+    0% { transform: translate3d(-90px,0,0); }
+    100% { transform: translate3d(85px,0,0); }
+}
+
+/* Mejoras al Botón para que resalte en el Azul */
+.boton-abrir-nuevo {
+    /* Fondo transparente con efecto cristal */
+    background: rgba(255, 255, 255, 0.2); 
+    backdrop-filter: blur(10px); /* Desenfoque del fondo */
+    -webkit-backdrop-filter: blur(10px);
+    
+    /* Borde elegante */
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    color: white;
+    
+    /* Tipografía y Espaciado */
+    text-decoration: none;
+    padding: 18px 50px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    
+    /* Sombra suave */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    
+    /* Animación */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+    cursor: pointer;
+}
+
+/* EFECTO AL PASAR EL MOUSE / TOCAR CON EL DEDO */
+.boton-abrir-nuevo:hover {
+    background: white; /* Se vuelve sólido al tocarlo */
+    color: #00b4d8;    /* El texto cambia al azul de la ola */
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 15px 40px rgba(255, 255, 255, 0.4);
+}
+
+/* Efecto de pulsación */
+.boton-abrir-nuevo:active {
+    transform: scale(0.95);
+}
+/* Añade esto después del código anterior */
+.boton-abrir-nuevo {
+    position: relative;
+    overflow: hidden;
+}
+
+.boton-abrir-nuevo::after {
+    content: "";
+    background: rgba(255, 255, 255, 0.4);
+    height: 100%;
+    width: 50px;
+    position: absolute;
+    top: 0;
+    left: -100px;
+    transform: skewX(-45deg);
+    transition: 0.7s;
+}
+
+.boton-abrir-nuevo:hover::after {
+    left: 150%;
+}
+
+/* Ajuste del título para que no lo tapen las olas */
+.titulo-manuscrito {
+    font-family: 'Caveat', cursive;
+    color: white;
+    font-size: 6rem;
+    line-height: 0.9;
+    margin-top: 10px;
+    z-index: 10;
+}
+
+/* =========================================
+   3. ESTRUCTURA DE LA INVITACIÓN (SCROLL)
+   ========================================= */
+.pagina-scroll {
+    background-color: #caf0f8;
+}
+
+section {
+    padding: 80px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.titulo-seccion {
+    color: var(--azul-piscina);
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 0px white;
+}
+
+/* =========================================
+   2. PORTADA MEJORADA (Foto en Marco de Piscina)
+   ========================================= */
+
+.portada-piscina-natural {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    background: radial-gradient(circle at center, var(--agua-clara) 0%, var(--agua-natural) 100%);
+}
+
+/* Efecto de fondo de agua (sutil movimiento) */
+.portada-piscina-natural::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjE1IiBzdHJva2Utd2lkdGg9IjAuMyI+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDguNSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQ0LjUiLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSIzOS41Ii8+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iMzQuNSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjI5LjUiLz48L2c+PC9zdmc+');
+    background-size: cover;
+    opacity: 0.3;
+    animation: moverAgua 15s linear infinite;
+    z-index: 1;
+}
+
+@keyframes moverAgua {
+    0% { background-position: 0 0; }
+    100% { background-position: 100% 100%; }
+}
+
+/* --- EL MARCO DE LA FOTO --- */
+.contenedor-marco-foto {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.marco-ondulado {
+    width: 280px; /* Tamaño del círculo de la foto */
+    height: 280px;
+    border-radius: 50%;
+    /* Borde grueso y turquesa tipo orilla de piscina natural */
+    border: 15px solid #00D2D3;
+    background-color: white;
+    padding: 10px; /* Espacio para que la foto no toque el borde */
+    overflow: hidden; /* Corta la foto en círculo */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2), inset 0 5px 15px rgba(255,255,255,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.foto-ibrahim-marco {
+    width: 150%;
+    height: 150%;
+    object-fit: cover; /* Recorta la foto para llenar el círculo sin deformar */
+    display: block;
+}
+
+/* --- EL CARTEL DEL NOMBRE (Integrado abajo) --- */
+.cartel-info-marco {
+    margin-top: -30px; /* Lo subimos para que "pise" el marco */
+    text-align: center;
+    z-index: 20;
+    background: #0077b6; /* Azul más profundo para el cartel */
+    padding: 15px 35px;
+    border-radius: 50px;
+    box-shadow: 0 10px 0px #005f91; /* Efecto 3D abajo */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.nombre-principal {
+    font-family: 'Fredoka One', cursive;
+    color: white;
+    font-size: 2.5rem;
+    margin: 0;
+    line-height: 1;
+}
+
+.etiqueta-edad {
+    background: var(--naranja-suave);
+    color: white;
+    padding: 5px 25px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    margin-top: 8px;
+    box-shadow: 0 4px 15px rgba(240, 147, 43, 0.4);
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+/* --- DECORACIONES FLOTANTES CORREGIDAS --- */
+.decoracion-flotante {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 5; /* Por detrás del marco principal */
+}
+
+.pelota-piscina {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    animation: flotarDecoracion 5s ease-in-out infinite;
+    box-shadow: inset -5px -5px 15px rgba(0,0,0,0.2), 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.p1 { 
+    top: 15%; left: 8%; /* Arriba a la izquierda */
+    background: radial-gradient(circle at 30% 30%, #fff, var(--agua-clara) 70%); 
+}
+
+.p2 { 
+    top: 55%; right: 12%; /* Abajo a la derecha */
+    background: radial-gradient(circle at 30% 30%, #fff, var(--naranja-suave) 70%); 
+    animation-delay: 1.5s;
+}
+
+/* Añadimos un salvavidas */
+.salvavidas {
+    position: absolute;
+    top: 70%; left: 15%;
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    border: 15px solid white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1), inset 0 5px 15px rgba(0,0,0,0.1);
+    animation: flotarDecoracion 6s ease-in-out infinite;
+    animation-delay: 0.5s;
+}
+
+@keyframes flotarDecoracion {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(15deg); }
+}
+
+/* Indicador Swipe Up */
+.swipe-up-piscina {
+    position: absolute;
+    bottom: 30px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: rebote 2s infinite;
+    z-index: 10;
+}
+
+/* --- SECCIÓN 3: RELOJ (SALVAVIDAS) --- */
+.reloj {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.bloque {
+    background: white;
+    border: 6px solid var(--naranja-sol);
+    border-radius: 50%;
+    width: 100px; height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 15px var(--sombra);
+}
+
+.bloque span { font-size: 2rem; color: var(--azul-piscina); font-weight: bold; line-height: 1; }
+.bloque p { font-size: 0.7rem; margin: 0; font-weight: bold; color: #666; }
+
+/* --- SECCIÓN 4: MAPA --- */
+.tarjeta-info {
+    background: white;
+    padding: 30px;
+    border-radius: 35px;
+    border: 4px dashed var(--naranja-sol);
+    text-align: center;
+}
+
+.btn-mapa {
+    background-color: #4285F4;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* --- SECCIÓN 5: WHATSAPP --- */
+.btn-whatsapp {
+    background-color: #25D366;
+    color: white;
+    padding: 20px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+}
+
+/* =========================================
+   4. DECORACIONES (PELOTAS FLOTANDO)
+   ========================================= */
+.pelota {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: flotar 5s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(15deg); }
+}
+
+/* =========================================
+   === DISEÑO TROPICAL PORTADA CHICOS (ACTUALIZADO) ===
+   ========================================= */
+
+/* --- Cambio de Colores Principales (De Rosa a Azul/Naranja) --- */
+
+.borde-ondulado-chico {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: white;
+    padding: 15px;
+    border: 15px solid #00b4d8; /* Azul Piscina Vibrante */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    position: relative;
+}
+
+.cartel-nombre-tropical-chico {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0077b6; /* Azul Oscuro Profundo */
+    padding: 15px 40px;
+    border-radius: 50px;
+    box-shadow: 0 10px 0px #005f91; /* Efecto 3D Azul */
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.burbuja-edad-tropical-chico {
+    font-family: 'Montserrat', sans-serif;
+    background: white;
+    color: #0077b6;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 2.5rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid #00b4d8;
+}
+
+/* --- Posicionamiento de los NUEVOS Elementos Decorativos --- */
+
+/* Hoja tropical a la izquierda, abajo (Reemplaza la flor rosa) */
+.deco-hoja-1 {
+    width: 110px;
+    bottom: 8%;
+    left: 15%;
+    transform: rotate(-10deg);
+}
+
+/* Coco a la derecha, abajo (Cerca de donde estaba el helado) */
+.deco-coco {
+    width: 90px;
+    bottom: 15%;
+    right: 12%;
+    transform: rotate(10deg);
+}
+
+/* Salvavidas a la derecha, arriba */
+.deco-salvavidas {
+    width: 100px;
+    top: 20%;
+    right: 8%;
+    transform: rotate(-5deg);
+}
+
+/* Ajuste de escala para que no se vea tan saturado */
+.deco {
+    transform: scale(0.8);
+}
+/* =========================================
+   NUEVA PORTADA: MITAD FOTO / MITAD TEXTO
+   ========================================= */
+
+.portada-split {
+    height: 100vh; /* Pantalla completa */
+    display: flex;
+    flex-direction: column;
+    padding: 0; /* Quitamos el padding general para que la foto llegue al borde */
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+/* PARTE SUPERIOR */
+.portada-foto {
+    flex: 1; /* Ocupa el 50% exacto */
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.portada-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorta la imagen para llenar el espacio sin estirarse */
+    display: block;
+}
+
+/* PARTE INFERIOR */
+.portada-info {
+    flex: 1; /* Ocupa el otro 50% */
+    background-color: #00b4d8; /* Azul piscina de tu paleta */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 10;
+}
+
+/* DISEÑO DE LA OLA (SVG) */
+.ola-separadora {
+    position: absolute;
+    top: -95px; /* Ajuste para que "pise" la foto un poco */
+    left: 0;
+    width: 100%;
+    height: 100px;
+    line-height: 0;
+}
+
+.ola-separadora svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* BLOQUE DE TEXTO */
+.bloque-texto {
+    position: relative;
+    z-index: 20;
+}
+
+.nombre-principal {
+    font-family: 'Fredoka One', cursive;
+    color: white;
+    font-size: clamp(3rem, 10vw, 5rem); /* Tamaño fluido según el celular */
+    margin: 0;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+}
+
+.etiqueta-edad {
+    display: inline-block;
+    background: #ff9e00; /* Naranja sol de Ibrahim */
+    color: white;
+    padding: 10px 40px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    margin-top: 15px;
+    box-shadow: 0 5px 0px #cc7a00; /* Efecto 3D abajo */
+}
+
+.swipe-up {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    margin-top: 40px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: bounce 2s infinite; /* Animación de rebote suave */
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-10px);}
+    60% {transform: translateY(-5px);}
+}
+
+/* =========================================
+   4. SECCIÓN MENSAJE (Efecto Gota de Agua)
+   ========================================= */
+
+.seccion-mensaje {
+    background-color: var(--arena); /* Usamos el color arena de la paleta */
+    padding: 100px 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.burbuja-texto {
+    background: white;
+    padding: 50px 40px;
+    max-width: 450px;
+    width: 90%;
+    
+    /* Forma orgánica de "gota" */
+    border-radius: 60% 40% 70% 30% / 40% 50% 60% 70%;
+    border: 4px solid var(--agua-teal);
+    
+    box-shadow: 20px 20px 0px rgba(34, 166, 179, 0.1);
+    text-align: center;
+    position: relative;
+    z-index: 5;
+    animation: moverGota 8s ease-in-out infinite;
+}
+
+/* Animación para que la burbuja parezca líquida */
+@keyframes moverGota {
+    0%, 100% { border-radius: 60% 40% 70% 30% / 40% 50% 60% 70%; }
+    50% { border-radius: 40% 60% 30% 70% / 60% 40% 70% 50%; }
+}
+
+.titulo-mensaje {
+    font-family: 'Fredoka One', cursive;
+    color: var(--agua-teal);
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.texto-mensaje {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--agua-profunda);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.texto-mensaje strong {
+    color: var(--naranja-suave);
+    font-weight: 800;
+}
+
+/* Gotitas decorativas alrededor */
+.gota-decorativa {
+    position: absolute;
+    background: var(--agua-clara);
+    border-radius: 50%;
+    opacity: 0.4;
+    z-index: 1;
+}
+
+.gd-1 {
+    width: 100px;
+    height: 100px;
+    top: 10%;
+    left: -30px;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+}
+
+.gd-2 {
+    width: 60px;
+    height: 60px;
+    bottom: 15%;
+    right: -10px;
+    background: var(--naranja-suave);
+    opacity: 0.2;
+}
+
+/* =========================================
+   5. SECCIÓN RELOJ (Estilo Salvavidas y Agua)
+   ========================================= */
+
+/* Paleta de colores natural para esta sección */
+:root {
+    --agua-base: #22A6B3;     /* Turquesa Agua Natural */
+    --agua-sombra: #130f40;   /* Teal Oscuro para texto */
+    --agua-luz: #7ED6DF;    /* Turquesa Claro burbujas */
+    --naranja-inflable: #F0932B; /* Naranja Salvavidas */
+}
+
+.seccion-reloj {
+    padding: 100px 20px;
+    background-color: var(--arena); /* Color crema suave de fondo, como orilla */
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Título con estilo "Bubble" */
+.seccion-reloj .titulo-seccion {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.8rem;
+    margin-bottom: 50px;
+    color: var(--agua-base);
+    text-shadow: 3px 3px 0px white, 5px 5px 0px rgba(0,0,0,0.05);
+}
+
+.reloj {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 10;
+}
+
+/* --- ESTILO SALVAVIDAS (LOS BLOQUES) --- */
+.reloj .bloque {
+    background: white;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+    /* Borde grueso que simula un flotador inflable */
+    border: 8px solid var(--agua-base); 
+    
+    /* Efecto 3D inflable: sombra externa para flotar, interna para relieve */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1), 
+                inset 0 6px 15px rgba(255,255,255,0.7), 
+                inset 0 -4px 10px rgba(0,0,0,0.05);
+    
+    /* Animación de flotar en el agua */
+    animation: flotarSalvavidas 5s ease-in-out infinite;
+    position: relative;
+}
+
+/* Alternamos colores de salvavidas (Naranja inflable) */
+.reloj .bloque.t2, .reloj .bloque.t4 {
+    border-color: var(--naranja-inflable);
+}
+
+/* Variamos la animación para que no se muevan todos iguales */
+.reloj .bloque:nth-child(even) { animation-delay: 0.5s; animation-duration: 4.5s; }
+.reloj .bloque:nth-child(odd) { animation-delay: 0.2s; animation-duration: 5.5s; }
+
+@keyframes flotarSalvavidas {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px) rotate(3deg); }
+}
+
+/* Los Números */
+.reloj .bloque span {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.5rem;
+    color: var(--agua-sombra);
+    line-height: 1;
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+}
+
+/* El Texto de la unidad (DÍAS, HS...) */
+.reloj .bloque p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    margin: 3px 0 0 0;
+    color: #a0aec0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- DECORACIONES DE AGUA (BURBUJAS) --- */
+.agua-decorativa {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.burbuja {
+    position: absolute;
+    background-color: var(--agua-luz);
+    border-radius: 50%;
+    opacity: 0.3;
+    filter: blur(2px);
+    animation: burbujasSubir 12s linear infinite;
+}
+
+.b1 { width: 60px; height: 60px; top: 15%; left: 10%; animation-delay: 1s; }
+.b2 { width: 100px; height: 100px; top: 60%; right: 5%; animation-delay: 4s; background-color: var(--naranja-inflable); opacity: 0.1; }
+.b3 { width: 40px; height: 40px; top: 30%; right: 20%; animation-delay: 8s; }
+
+@keyframes burbujasSubir {
+    0% { transform: translateY(200px) scale(1); opacity: 0.3; }
+    50% { opacity: 0.1; }
+    100% { transform: translateY(-500px) scale(1.1); opacity: 0; }
+}
+
+/* =========================================
+   DISEÑO DE LA FECHA (Encima del Reloj)
+   ========================================= */
+
+.fecha-evento {
+    display: inline-flex;
+    align-items: center;
+    background: white;
+    padding: 15px 30px;
+    border-radius: 20px;
+    border: 4px dashed var(--naranja-inflable); /* Borde punteado divertido */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+    transform: rotate(-2deg); /* Un poco inclinado para que sea informal */
+    position: relative;
+    z-index: 10;
+}
+
+.dia-grande {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3.5rem;
+    color: var(--naranja-inflable);
+    line-height: 1;
+    margin-right: 15px;
+}
+
+.mes-año {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.mes {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: var(--agua-base);
+    line-height: 1;
+}
+
+.año {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #a0aec0;
+    letter-spacing: 2px;
+}
+
+/* Efecto de "colgado" (opcional) */
+.fecha-evento::before, .fecha-evento::after {
+    content: "";
+    position: absolute;
+    top: -15px;
+    width: 10px;
+    height: 10px;
+    background: var(--agua-sombra);
+    border-radius: 50%;
+}
+.fecha-evento::before { left: 20%; }
+.fecha-evento::after { right: 20%; }
+
+.hora-evento {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: inline-block;
+    margin: 15px 0;
+    border: 2px dashed #FFD700; /* Amarillo Baby Shark */
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.reloj-icono {
+    margin-right: 8px;
+}
+
+/* Animación para que la hora llame la atención */
+.hora-evento {
+    animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* =========================================
+   DISEÑO MEJORADO DE LA HORA (ALTO CONTRASTE)
+   ========================================= */
+
+.hora-destacada {
+    background: radial-gradient(circle at center, #1E3799, #0C2461); /* Azul Daddy Shark (Oscuro) */
+    padding: 15px 25px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px 0 25px 0;
+    border: 3px solid #FFD700; /* Dorado Baby Shark */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+    animation: flotarHora 3s ease-in-out infinite;
+    z-index: 10;
+}
+
+/* Efecto de "Pez" o burbuja flotando */
+@keyframes flotarHora {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* El ícono del reloj */
+.icono-reloj {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.7));
+}
+
+/* El texto dentro del bloque */
+.texto-hora-container {
+    color: white; /* Contraste total sobre el azul oscuro */
+    text-align: left;
+}
+
+.etiqueta-inicio {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #F8C291; /* Un color salmón suave */
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.hora-numero {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #FFD700; /* Dorado Brillante */
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    line-height: 1.1;
+}
+
+/* Un toque de burbujas decorativas que salen del bloque */
+.hora-destacada::before, .hora-destacada::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+}
+
+.hora-destacada::before {
+    width: 20px; height: 20px;
+    top: -5px; right: 10px;
+}
+
+.hora-destacada::after {
+    width: 10px; height: 10px;
+    bottom: 5px; left: 15px;
+}
+/* =========================================
+   6. SECCIÓN MAPA: POOL PARTY OASIS
+   ========================================= */
+
+:root {
+    /* Paleta Natural Actualizada para esta sección */
+    --agua-teal-maps: #22A6B3;    /* Turquesa Agua Principal */
+    --agua-profunda-maps: #130f40; /* Teal oscuro para textos */
+    --agua-clara-maps: #AEEEEE;  /* Turquesa pálido */
+    --arena-maps: #F9F1E7;       /* Arena Suave */
+    --naranja-suave: #F0932B; /* Naranja, mantenido */
+}
+
+.seccion-mapa-tropical {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    
+    /* Fondo con Patrón de Ondas de Agua (Usando degradado sutil) */
+    background: linear-gradient(to bottom, #E0F7FA 0%, var(--arena-maps) 100%);
+}
+
+/* Efecto de textura de agua (opcional) */
+.seccion-mapa-tropical::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjEiIHN0cm9rZS13aWR0aPSIxIj48cGF0aCBkPSJNMCA1MEMxMCAtMTAgNDAgLTEwIDUwIDUwQzYwIDExMCA5MCAxMTAgMTAwIDUwVjUwSDBaIi8+PC9nPjwvc3ZnPg==');
+    background-size: cover;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+/* --- LA NUEVA TARJETA ORGÁNICA --- */
+.tarjeta-mapa-organic {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(5px); /* Efecto vidrio suave */
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 50px 30px;
+    position: relative;
+    z-index: 10;
+    
+    /* Forma orgánica suave (Clip Path o Border Radius complejo) */
+    border-radius: 60% 40% 70% 30% / 40% 50% 60% 70%;
+    
+    border: 4px solid white;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1), inset 0 0 20px rgba(255,255,255,0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    animation: flotarTarjeta 7s ease-in-out infinite;
+}
+
+@keyframes flotarTarjeta {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.pin-ubicacion-oasis {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: bouncePin Oasis 2s infinite;
+}
+
+@keyframes bouncePinOasis {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.nombre-del-local-oasis {
+    font-family: 'Fredoka One', cursive;
+    color: var(--agua-profunda-maps);
+    font-size: 2rem;
+    margin: 0;
+    line-height: 1.1;
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+}
+
+.direccion-texto-oasis {
+    font-family: 'Montserrat', sans-serif;
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.direccion-texto-oasis span {
+    font-weight: 400;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.lema-fiesta-oasis {
+    margin-top: 10px;
+    color: var(--agua-teal-maps);
+    font-size: 0.9rem;
+}
+
+/* --- BOTÓN MAPA POOL OASIS --- */
+.boton-oasis-maps {
+    display: block;
+    background: var(--agua-teal-maps);
+    color: white !important;
+    text-decoration: none;
+    padding: 20px 40px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    box-shadow: 0 10px 0px #1b8a94; /* Efecto 3D inflable */
+    transition: all 0.2s ease;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.boton-oasis-maps:active {
+    transform: translateY(5px);
+    box-shadow: 0 5px 0px #1b8a94;
+}
+
+/* --- DECORACIONES DE FONDO --- */
+.hoja-palmera-1 {
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 250px; height: 250px;
+    background-image: url('https://cdn-icons-png.flaticon.com/512/5779/5779509.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.2;
+    transform: rotate(15deg);
+    z-index: 1;
+}
+
+.hoja-palmera-2 {
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 200px; height: 200px;
+    background-image: url('https://cdn-icons-png.flaticon.com/512/5779/5779509.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.2;
+    transform: rotate(-15deg);
+    z-index: 1;
+}
+
+.burbujas-piscina {
+    position: absolute;
+    top: 50%; left: 10%;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), var(--agua-clara-maps) 70%);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: flotarOasis 5s ease-in-out infinite;
+    z-index: 1;
+}
+/* =========================================
+   DISEÑO DE LETRAS PRO: SECCIÓN MAPA
+   ========================================= */
+
+.seccion-mapa {
+    background-color: #e0f7fa;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+/* TÍTULO ESTILO BURBUJA */
+.titulo-piscina {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem;
+    color: white;
+    /* Efecto de borde azul y sombra para que parezca inflable */
+    text-shadow: 
+        3px 3px 0px #22A6B3, 
+        -1px -1px 0px #22A6B3,  
+         1px -1px 0px #22A6B3,
+        -1px  1px 0px #22A6B3,
+         1px  1px 0px #22A6B3,
+         4px 8px 15px rgba(0,0,0,0.2);
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+
+.tarjeta-mapa-estilo {
+    background: #ffffff;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 45px 30px;
+    border-radius: 50px;
+    box-shadow: 20px 20px 0px rgba(34, 166, 179, 0.1); /* Sombra sólida moderna */
+    border: 3px solid #22A6B3;
+}
+
+/* SUBTÍTULO PEQUEÑO */
+.subtitulo-aventura {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 0.8rem;
+    color: #F0932B; /* Naranja vibrante */
+    letter-spacing: 4px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* NOMBRE DEL LOCAL (ESTILO DE REVISTA) */
+.nombre-local-pro {
+    font-family: 'Fredoka One', cursive;
+    color: #130f40;
+    font-size: 2.2rem;
+    line-height: 1;
+    margin-bottom: 20px;
+    /* Degradado sutil simulado con sombra */
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+}
+
+/* DIRECCIÓN ELEGANTE */
+.direccion-estilo {
+    font-family: 'Montserrat', sans-serif;
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.direccion-estilo strong {
+    color: #22A6B3;
+    background: rgba(34, 166, 179, 0.1);
+    padding: 2px 8px;
+    border-radius: 5px;
+}
+
+/* BOTÓN ESTILO BOTÓN DE JUEGO */
+.btn-mapa-diseno {
+    display: inline-block;
+    background: #22A6B3;
+    color: white !important;
+    text-decoration: none;
+    padding: 20px 40px;
+    border-radius: 20px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    /* Efecto 3D de botón que se puede presionar */
+    box-shadow: 0 10px 0px #1b8a94, 0 15px 25px rgba(0,0,0,0.1);
+    transition: all 0.1s ease;
+}
+
+.btn-mapa-diseno:active {
+    transform: translateY(6px);
+    box-shadow: 0 4px 0px #1b8a94;
+}
+
+.pin-flotante {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    display: inline-block;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+/* =========================================
+   7. SECCIÓN CONFIRMACIÓN (ESTILO BURBUJA)
+   ========================================= */
+
+.seccion-confirmar {
+    background: linear-gradient(to bottom, #ffffff 0%, #e0f7fa 100%);
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.caja-final {
+    background: white;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 50px 30px;
+    border-radius: 60px; /* Bordes extra redondeados */
+    border: 4px dashed #22A6B3; /* Borde divertido */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    position: relative;
+    z-index: 5;
+}
+
+/* TÍTULO CON LETRAS BURBUJA */
+.titulo-confirmar {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.8rem;
+    color: #22A6B3;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+    line-height: 1.1;
+}
+
+.texto-confirmar {
+    font-family: 'Montserrat', sans-serif;
+    color: #555;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+/* BOTÓN WHATSAPP ESTILO "FLOTADOR" */
+.btn-whatsapp-pro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #25D366; /* Verde WhatsApp */
+    color: white !important;
+    text-decoration: none;
+    padding: 22px 35px;
+    border-radius: 30px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    
+    /* Efecto 3D de botón inflable */
+    box-shadow: 0 12px 0px #128C7E, 0 20px 30px rgba(37, 211, 102, 0.3);
+    transition: all 0.2s ease;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+.btn-whatsapp-pro:hover {
+    transform: translateY(-3px);
+    background: #20ba5a;
+}
+
+.btn-whatsapp-pro:active {
+    transform: translateY(8px);
+    box-shadow: 0 4px 0px #128C7E;
+}
+
+.icono-wa {
+    font-size: 1.6rem;
+}
+
+/* ICONO DE REGALO ANIMADO */
+.icono-animado {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: latido 2s infinite;
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15) rotate(5deg); }
+}
+
+/* BURBUJAS DECORATIVAS FINALES */
+.burbujas-finales span {
+    position: absolute;
+    background: #AEEEEE;
+    border-radius: 50%;
+    opacity: 0.4;
+    bottom: -20px;
+}
+
+.burbujas-finales span:nth-child(1) { width: 80px; height: 80px; left: 10%; animation: flotar 4s infinite; }
+.burbujas-finales span:nth-child(2) { width: 40px; height: 40px; right: 15%; animation: flotar 6s infinite 1s; }
+.burbujas-finales span:nth-child(3) { width: 100px; height: 100px; right: -30px; background: #F0932B; opacity: 0.1; }
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+}
+
+
+
+/* =========================================
+   LA PELOTA DE PLAYA DEFINITIVA
+   ========================================= */
+
+#beach-ball-container {
+    position: fixed;
+    top: -200px;
+    left: 10%;
+    width: 120px;
+    height: 120px;
+    z-index: 9999;
+    pointer-events: none;
+    display: block;
+}
+
+.oculto { display: none !important; }
+
+/* Cuerpo de la pelota */
+.beach-ball-pro {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 
+        0 15px 35px rgba(0,0,0,0.2), 
+        inset -12px -12px 30px rgba(0,0,0,0.15);
+    border: 1px solid rgba(255,255,255,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Colores con degradado para efecto esfera */
+.gajo {
+    position: absolute;
+    width: 100%; height: 100%;
+    clip-path: polygon(50% 50%, 25% 0, 75% 0);
+    transform-origin: center;
+}
+.rojo { background: radial-gradient(circle at 50% 10%, #ff5e57, #b31d1d); transform: rotate(0deg); }
+.blanco { background: #fdfdfd; transform: rotate(60deg); }
+.azul { background: radial-gradient(circle at 50% 10%, #3742fa, #1e272e); transform: rotate(120deg); }
+.blanco2 { background: #fdfdfd; transform: rotate(180deg); }
+.amarillo { background: radial-gradient(circle at 50% 10%, #ffc048, #c47b00); transform: rotate(240deg); }
+.blanco3 { background: #fdfdfd; transform: rotate(300deg); }
+
+/* Brillo de plástico */
+.brillo {
+    position: absolute;
+    top: 10%; left: 15%; width: 40%; height: 25%;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    filter: blur(6px);
+    transform: rotate(-25deg);
+    z-index: 10;
+}
+
+/* --- ANIMACIONES CON FÍSICA NATURAL --- */
+
+/* 1. Entrada: Rebote con "Squash & Stretch" (se aplasta) */
+.ball-entrance {
+    animation: dropAndBounce 2.5s ease-out forwards;
+}
+
+/* 2. Salida: Rodamiento */
+.ball-exit {
+    animation: rollAway 2.2s ease-in forwards;
+}
+
+/* 3. Giro: La pelota rota sobre sí misma */
+.ball-spinning {
+    animation: spinBall 0.7s linear infinite;
+}
+
+@keyframes dropAndBounce {
+    0% { top: -250px; transform: scaleY(1.2) scaleX(0.8); } /* Estirada al caer */
+    40% { top: 70vh; transform: scaleY(0.7) scaleX(1.3); } /* Aplastada al tocar suelo */
+    55% { top: 45vh; transform: scaleY(1) scaleX(1); }
+    70% { top: 70vh; transform: scaleY(0.85) scaleX(1.15); }
+    85% { top: 62vh; transform: scaleY(1) scaleX(1); }
+    100% { top: 68vh; transform: scaleY(1) scaleX(1); }
+}
+
+@keyframes rollAway {
+    0% { left: 10%; top: 68vh; }
+    100% { left: 150vw; top: 68vh; } /* Se aleja totalmente */
+}
+
+@keyframes spinBall {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
